@@ -19,8 +19,6 @@
   };
 
   home.packages = [
-    pkgs.zoom-us
-
     (pkgs.writeShellScriptBin "simultaneous-output"
       (builtins.readFile ./simultaneous-output.sh))
   ];

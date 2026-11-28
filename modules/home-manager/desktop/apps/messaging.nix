@@ -9,6 +9,8 @@
         home.packages = with pkgs; [
           # vesktop
           signal-desktop
+          slack
+          zoom-us
         ];
       }
     ]
@@ -22,6 +24,18 @@
             }
             {
               directory = ".config/vesktop";
+              mode = "0700";
+            }
+            {
+              directory = ".config/Slack";
+              mode = "0700";
+            }
+            {
+              directory = ".config/zoom.us";
+              mode = "0700";
+            }
+            {
+              directory = ".zoom";
               mode = "0700";
             }
           ];
