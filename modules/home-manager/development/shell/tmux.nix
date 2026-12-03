@@ -52,7 +52,7 @@
 
       path=$(fd -H -t d '^\.git$' "$DIR/" --max-depth 3 -x dirname {} \
         | sort \
-        | fzf --tmux center,80%,60% --delimiter="$DIR/" --with-nth=2 \
+        | fzf --tmux center,80%,60% --border --delimiter="$DIR/" --with-nth=2 \
               --prompt "Repositories: ") || exit 0
 
       [ -z "''${path:-}" ] && exit 0
@@ -72,7 +72,7 @@
         | sort -rn \
         | cut -d'|' -f2 \
         | grep -Ev '^[0-9]+$' \
-        | fzf --tmux center,80%,60% \
+        | fzf --tmux center,80%,60% --border \
               --prompt "Recent sessions: ") || exit 0
 
       [ -z "''${session:-}" ] && exit 0
@@ -92,7 +92,7 @@
 
       path=$(fd -t d . "$DIR/" --max-depth 1 \
         | sort \
-        | fzf --tmux center,80%,60% --delimiter="$DIR/" --with-nth=2 \
+        | fzf --tmux center,80%,60% --border --delimiter="$DIR/" --with-nth=2 \
               --prompt "Projects: ") || exit 0
 
       [ -z "''${path:-}" ] && exit 0
@@ -114,6 +114,7 @@ in {
     keyMode = "vi";
     extraConfig = ''
       set -g default-terminal "tmux-256color"
+      set -g window-status-current-style "nounderscore"
       set -g allow-passthrough on
       set -s extended-keys on
       set -g extended-keys-format csi-u
