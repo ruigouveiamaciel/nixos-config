@@ -19,6 +19,7 @@ in {
     hypervisor = "qemu";
     vcpu = 2;
     mem = 4 * 1024;
+    balloon = true;
 
     shares = [
       {
