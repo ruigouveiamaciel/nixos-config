@@ -1,9 +1,12 @@
-{
+{inputs, ...}: {
   imports = [
+    inputs.microvm-nix.nixosModules.host
+
     ./bazarr.nix
     ./sonarr.nix
     ./radarr.nix
     ./lidarr.nix
+    ./lidarr-vm
     ./prowlarr.nix
     ./flaresolverr.nix
     ./forgejo.nix
@@ -14,7 +17,7 @@
     ./jellyfin.nix
     ./navidrome.nix
     ./homepage.nix
-    ./home-assistant.nix
+    # ./home-assistant.nix
     ./immich.nix
     ./restic.nix
     ./paperless.nix
@@ -24,12 +27,11 @@
     ./openspeedtest.nix
   ];
 
+  users.users.microvm.uid = 990;
+
   security.apparmor.enable = true;
   virtualisation = {
-    podman = {
-      enable = true;
-      dockerCompat = true;
-    };
+    podman.enable = true;
     oci-containers.backend = "podman";
   };
 

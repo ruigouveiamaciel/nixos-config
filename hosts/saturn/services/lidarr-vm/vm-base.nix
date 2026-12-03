@@ -1,0 +1,113 @@
+{vmName, ...}: {
+  imports = [
+    ./lidarr.nix
+  ];
+
+  microvm = {
+    hypervisor = "qemu";
+    vcpu = 2;
+    mem = 4 * 1024;
+
+    shares = [
+      {
+        tag = "ro-store";
+        source = "/nix/store";
+        mountPoint = "/nix/.ro-store";
+        proto = "virtiofs";
+      }
+      {
+        tag = "journal";
+        source = "/persist/var/lib/microvms/${vmName}/journal";
+        mountPoint = "/var/log/journal";
+        proto = "virtiofs";
+      }
+      # {
+      #   tag = "containers";
+      #   source = "/persist/services/${vmName}/containers";
+      #   mountPoint = "/var/lib/containers/storage";
+      #   proto = "virtiofs";
+      #   posixAcl = false;
+      #   extraArgs = [
+      #     "--translate-uid"
+      #     "guest:0:${toString hostUid}:1"
+      #     "--translate-gid"
+      #     "guest:0:${toString hostGid}:1"
+      #   ];
+      # }
+      {
+        tag = "downloads";
+        source = "/persist/forced/media/downloads";
+        mountPoint = "/media/downloads";
+        proto = "virtiofs";
+      }
+      {
+        tag = "music";
+        source = "/persist/forced/media/music";
+        mountPoint = "/media/music";
+        proto = "virtiofs";
+      }
+      {
+        tag = "anime";
+        source = "/persist/forced/media/anime";
+        mountPoint = "/media/anime";
+        proto = "virtiofs";
+      }
+      {
+        tag = "tvshows";
+        source = "/persist/forced/media/tvshows";
+        mountPoint = "/media/tvshows";
+        proto = "virtiofs";
+      }
+      {
+        tag = "movies";
+        source = "/persist/forced/media/movies";
+        mountPoint = "/media/movies";
+        proto = "virtiofs";
+      }
+    ];
+
+    interfaces = [
+      {
+        type = "tap";
+        id = "vm-lidarr";
+        mac = "02:00:00:00:58:03";
+        macvtap = {
+          link = "enp90s0";
+          mode = "bridge";
+        };
+      }
+    ];
+  };
+
+  virtualisation = {
+    podman.enable = true;
+    oci-containers.backend = "podman";
+  };
+
+  time.timeZone = "Etc/UTC";
+
+  networking.useNetworkd = true;
+  systemd = {
+    network = {
+      enable = true;
+      networks = {
+        "20-lan" = {
+          matchConfig.Type = "ether";
+          networkConfig = {
+            Address = ["10.0.50.93/24"];
+            Gateway = "10.0.50.1";
+            DNS = ["10.0.50.1"];
+            IPv6AcceptRA = false;
+            DHCP = "no";
+          };
+        };
+        "19-containers" = {
+          matchConfig.Name = "veth* docker* podman*";
+          linkConfig.Unmanaged = true;
+        };
+      };
+    };
+  };
+
+  system.stateVersion = "26.05";
+}
