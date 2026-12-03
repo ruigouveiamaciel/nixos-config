@@ -1,9 +1,16 @@
 {
+  config,
   vmName,
   hostUid,
   hostGid,
   ...
-}: {
+}: let
+  backend = config.virtualisation.oci-containers.backend;
+  backendPkg =
+    if backend == "podman"
+    then config.virtualisation.podman.package
+    else config.virtualisation.docker.package;
+in {
   imports = [
     ./lidarr.nix
   ];
@@ -115,6 +122,24 @@
           matchConfig.Name = "veth* docker* podman*";
           linkConfig.Unmanaged = true;
         };
+      };
+    };
+
+    services.oci-containers-image-prune = {
+      description = "Remove dangling ${backend} images";
+      unitConfig.RequiresMountsFor = ["/var/lib/containers"];
+      serviceConfig = {
+        Type = "oneshot";
+        ExecStart = "${backendPkg}/bin/${backend} image prune -f";
+      };
+    };
+
+    timers.oci-containers-image-prune = {
+      description = "Daily ${backend} image prune at midnight";
+      wantedBy = ["timers.target"];
+      timerConfig = {
+        OnCalendar = "daily";
+        Persistent = true;
       };
     };
   };
