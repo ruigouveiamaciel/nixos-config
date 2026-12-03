@@ -1,4 +1,9 @@
-{vmName, ...}: {
+{
+  vmName,
+  hostUid,
+  hostGid,
+  ...
+}: {
   imports = [
     ./lidarr.nix
   ];
@@ -20,6 +25,15 @@
         source = "/persist/services/${vmName}/journal";
         mountPoint = "/var/log/journal";
         proto = "virtiofs";
+        posixAcl = false;
+        extraArgs = [
+          "--translate-uid"
+          "map:0:${toString hostUid}:1"
+          "--translate-gid"
+          "squash-guest:0:${toString hostGid}:4294967295"
+          "--translate-gid"
+          "host:${toString hostGid}:0:1"
+        ];
       }
       {
         tag = "downloads";
@@ -56,7 +70,7 @@
     volumes = [
       {
         image = "/persist/services/${vmName}/containers.img";
-        size = 8192; # MiB
+        size = 64 * 1024;
         fsType = "ext4";
         mountPoint = "/var/lib/containers";
       }

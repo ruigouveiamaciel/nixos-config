@@ -17,9 +17,9 @@ in {
         posixAcl = false;
         extraArgs = [
           "--translate-uid"
-          "guest:1000:${toString hostUid}:1"
+          "map:1000:${toString hostUid}:1"
           "--translate-gid"
-          "guest:1000:${toString hostGid}:1"
+          "map:1000:${toString hostGid}:1"
         ];
       }
     ];
