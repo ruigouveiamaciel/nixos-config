@@ -18,24 +18,41 @@
   ];
 
   home-manager.users.smokewow.imports = [./home.nix];
+
   networking = {
     hostName = "saturn";
     hostId = "b0d87d98";
-    useDHCP = false;
-    enableIPv6 = false;
-    defaultGateway = {
-      address = "10.0.50.1";
-      interface = "enp90s0";
+    useNetworkd = true;
+  };
+
+  systemd.network = {
+    networks = {
+      "10-lan" = {
+        matchConfig.Name = ["enp90s0" "vm-*"];
+        networkConfig = {
+          Bridge = "br0";
+        };
+      };
+      "10-lan-bridge" = {
+        matchConfig.Name = "br0";
+        networkConfig = {
+          Address = ["10.0.50.42/24"];
+          Gateway = "10.0.50.1";
+          DNS = ["10.0.50.1"];
+          IPv6AcceptRA = false;
+        };
+        linkConfig.RequiredForOnline = "routable";
+      };
     };
-    nameservers = ["10.0.50.1"];
-    interfaces.enp90s0 = {
-      ipv4.addresses = [
-        {
-          address = "10.0.50.42";
-          prefixLength = 24;
-        }
-      ];
+
+    netdevs."br0" = {
+      netdevConfig = {
+        Name = "br0";
+        Kind = "bridge";
+      };
     };
+
+    wait-online.enable = false;
   };
 
   services.openssh.listenAddresses = [
@@ -62,8 +79,6 @@
 
     wait-online.enable = false;
   };
-
-  systemd.network.wait-online.enable = false;
 
   time.timeZone = "Etc/UTC";
 

@@ -17,23 +17,10 @@
       }
       {
         tag = "journal";
-        source = "/persist/var/lib/microvms/${vmName}/journal";
+        source = "/persist/services/${vmName}/journal";
         mountPoint = "/var/log/journal";
         proto = "virtiofs";
       }
-      # {
-      #   tag = "containers";
-      #   source = "/persist/services/${vmName}/containers";
-      #   mountPoint = "/var/lib/containers/storage";
-      #   proto = "virtiofs";
-      #   posixAcl = false;
-      #   extraArgs = [
-      #     "--translate-uid"
-      #     "guest:0:${toString hostUid}:1"
-      #     "--translate-gid"
-      #     "guest:0:${toString hostGid}:1"
-      #   ];
-      # }
       {
         tag = "downloads";
         source = "/persist/forced/media/downloads";
@@ -63,6 +50,15 @@
         source = "/persist/forced/media/movies";
         mountPoint = "/media/movies";
         proto = "virtiofs";
+      }
+    ];
+
+    volumes = [
+      {
+        image = "/persist/services/${vmName}/containers.img";
+        size = 8192; # MiB
+        fsType = "ext4";
+        mountPoint = "/var/lib/containers";
       }
     ];
 
