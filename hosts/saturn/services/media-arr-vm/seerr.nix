@@ -5,7 +5,7 @@
   vmName,
   ...
 }: let
-  serviceName = "lidarr";
+  serviceName = "seerr";
 in {
   microvm = {
     shares = [
@@ -27,20 +27,17 @@ in {
 
   virtualisation.oci-containers.containers."${serviceName}" = {
     autoStart = true;
-    image = "lscr.io/linuxserver/lidarr:latest";
+    image = "ghcr.io/seerr-team/seerr:latest";
     pull = "newer";
     environment = {
       TZ = config.time.timeZone;
-      PUID = "1000";
-      PGID = "1000";
+      PORT = "5055";
     };
     ports = [
-      "8686:8686/tcp"
+      "5055:5055/tcp"
     ];
     volumes = [
-      "/var/lib/${serviceName}:/config"
-      "/media/music:/data/music"
-      "/media/downloads:/downloads"
+      "/var/lib/${serviceName}:/app/config"
     ];
   };
 
@@ -48,14 +45,10 @@ in {
     unitConfig.RequiresMountsFor = [
       "/var/lib/containers"
       "/var/lib/${serviceName}"
-      "/media/downloads"
-      "/media/music"
     ];
   };
 
   networking.firewall.allowedTCPPorts = [
-    8686
+    5055
   ];
-
-  system.stateVersion = "26.05";
 }

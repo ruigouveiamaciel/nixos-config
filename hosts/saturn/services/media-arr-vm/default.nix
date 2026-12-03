@@ -23,9 +23,13 @@ in {
 
   systemd.tmpfiles.rules = [
     "d /persist/services/${vmName} 0750 ${hostUser} ${hostGroup} -"
+    "d /persist/services/${vmName}/bazarr 0750 ${hostUser} ${hostGroup} -"
+    "d /persist/services/${vmName}/flaresolverr 0750 ${hostUser} ${hostGroup} -"
     "d /persist/services/${vmName}/lidarr 0750 ${hostUser} ${hostGroup} -"
-    "d /persist/services/${vmName}/sonarr 0750 ${hostUser} ${hostGroup} -"
+    "d /persist/services/${vmName}/prowlarr 0750 ${hostUser} ${hostGroup} -"
     "d /persist/services/${vmName}/radarr 0750 ${hostUser} ${hostGroup} -"
+    "d /persist/services/${vmName}/sonarr 0750 ${hostUser} ${hostGroup} -"
+    "d /persist/services/${vmName}/seerr 0750 ${hostUser} ${hostGroup} -"
     "d /persist/services/${vmName}/journal 0750 ${hostUser} ${hostGroup} -"
     "Z /persist/services/${vmName} 0750 ${hostUser} ${hostGroup} -"
 

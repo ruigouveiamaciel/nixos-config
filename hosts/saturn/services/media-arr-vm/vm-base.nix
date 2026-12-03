@@ -12,13 +12,19 @@
     else config.virtualisation.docker.package;
 in {
   imports = [
+    ./bazarr.nix
+    ./flaresolverr.nix
     ./lidarr.nix
+    ./prowlarr.nix
+    ./radarr.nix
+    ./seerr.nix
+    ./sonarr.nix
   ];
 
   microvm = {
     hypervisor = "qemu";
-    vcpu = 2;
-    mem = 4 * 1024;
+    vcpu = 4;
+    mem = 8 * 1024;
     balloon = true;
 
     shares = [
