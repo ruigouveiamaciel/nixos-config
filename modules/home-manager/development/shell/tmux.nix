@@ -113,6 +113,7 @@ in {
     mouse = true;
     keyMode = "vi";
     extraConfig = ''
+      set -g update-environment "DISPLAY SSH_ASKPASS SSH_AUTH_SOCK SSH_CONNECTION WINDOWID XAUTHORITY"
       set -g default-terminal "tmux-256color"
       set -g window-status-current-style "nounderscore"
       set -g allow-passthrough on

@@ -21,6 +21,22 @@ in {
             fish_greeting = "";
           };
           interactiveShellInit = ''
+            function _sync_ssh_env --on-event fish_preexec
+                if not set -q TMUX
+                    return
+                end
+                set -l wanted SSH_AUTH_SOCK SSH_ASKPASS SSH_CONNECTION DISPLAY WINDOWID XAUTHORITY
+                for line in (tmux show-environment 2>/dev/null | string match -v -- '-*')
+                    set -l kv (string split --max 1 "=" $line)
+                    if contains -- "$kv[1]" $wanted
+                        set -l val "$kv[2]"
+                        if test "$val" != "$$kv[1]"
+                            set -gx $kv[1] $val
+                        end
+                    end
+                end
+            end
+
             # Use vim bindings and cursors
             fish_vi_key_bindings
             set fish_cursor_default     block      blink
