@@ -2,18 +2,8 @@
   imports = [
     inputs.microvm-nix.nixosModules.host
 
-    # ./bazarr.nix
-    # ./sonarr.nix
-    # ./radarr.nix
-    # ./lidarr.nix
     ./media-arr-vm
-    # ./prowlarr.nix
-    # ./flaresolverr.nix
     ./forgejo.nix
-    # ./fava.nix
-    ./flood.nix
-    ./qbittorrent.nix
-    # ./seerr.nix
     ./jellyfin.nix
     ./navidrome.nix
     ./homepage.nix
@@ -21,7 +11,6 @@
     ./immich.nix
     ./restic.nix
     ./paperless.nix
-    # ./searxng.nix
     ./ttrss.nix
     ./unifi.nix
     ./openspeedtest.nix

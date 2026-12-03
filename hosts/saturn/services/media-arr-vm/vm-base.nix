@@ -14,8 +14,10 @@ in {
   imports = [
     ./bazarr.nix
     ./flaresolverr.nix
+    ./flood.nix
     ./lidarr.nix
     ./prowlarr.nix
+    ./qbittorrent.nix
     ./radarr.nix
     ./seerr.nix
     ./sonarr.nix
