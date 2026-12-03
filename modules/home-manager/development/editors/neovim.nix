@@ -17,7 +17,7 @@ in {
           fish.shellInit = ''
             export EDITOR=nvim
           '';
-          zsh.initExtra = ''
+          zsh.initContent = ''
             export EDITOR=nvim
           '';
         };

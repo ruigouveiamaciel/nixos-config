@@ -26,7 +26,7 @@
       workspace = {
         target = "/workspace";
         source = ''"''${SHARED_WORKSPACE_DIR:-''$PWD}"'';
-        securityModel = "none";
+        writable = true;
       };
     };
   };

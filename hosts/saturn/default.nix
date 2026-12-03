@@ -82,11 +82,11 @@
 
   time.timeZone = "Etc/UTC";
 
-  services.journald.extraConfig = ''
-    SystemMaxUse=2G
-    SystemKeepFree=1G
-    MaxRetentionSec=2592000
-  '';
+  services.journald.settings.Journal = {
+    SystemMaxUse = "2G";
+    SystemKeepFree = "1G";
+    MaxRetentionSec = "2592000";
+  };
 
   nixpkgs.hostPlatform = "x86_64-linux";
   system.stateVersion = "25.11";

@@ -162,7 +162,6 @@
   };
 
   boot.initrd.systemd = {
-    enable = true;
     services.rollback = {
       description = "Rollback root to an empty state";
       wantedBy = ["initrd.target"];
