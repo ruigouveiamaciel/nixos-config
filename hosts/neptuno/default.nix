@@ -2,6 +2,7 @@
   imports = [
     ./filesystem.nix
     ./hardware-configuration.nix
+    ./touchpad-fixes.nix
 
     "${myModulesPath}/profiles/essentials.nix"
 
