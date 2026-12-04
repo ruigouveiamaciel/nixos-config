@@ -1,18 +1,27 @@
 {
-  config,
   pkgs,
   ...
 }: let
   resetScript = pkgs.writeShellScript "fw12-touchpad-reset" ''
     shopt -s nullglob
-    for dev in /sys/bus/hid/drivers/hid-multitouch/*:093A:0239.*; do
-      name=$(basename "$dev")
-      echo "$name" > /sys/bus/hid/drivers/hid-multitouch/unbind || true
-      echo "$name" > /sys/bus/hid/drivers/hid-multitouch/bind || true
+    driver=/sys/bus/hid/drivers/hid-multitouch
+    devs=()
+    for _ in $(seq 1 30); do
+      for dev in "$driver"/*:093A:0239.*; do
+        devs+=("$(basename "$dev")")
+      done
+      [ ''${#devs[@]} -gt 0 ] && break
+      sleep 1
+    done
+    for name in "''${devs[@]}"; do
+      echo "$name" > "$driver/unbind" || true
+      sleep 1
+      echo "$name" > "$driver/bind" || true
     done
   '';
 
-  serviceConfig = {
+  mkService = {
+    description = "Rebind Framework 12 touchpad to recover from stuck bottom-right cursor";
     unitConfig.ConditionPathExists = ["/sys/bus/hid/drivers/hid-multitouch"];
     serviceConfig = {
       Type = "oneshot";
@@ -20,17 +29,13 @@
     };
   };
 in {
-  systemd.services.fw12-touchpad-reset =
-    {
-      description = "Rebind Framework 12 touchpad to recover from stuck bottom-right cursor";
-    }
-    // serviceConfig;
+  systemd.services.fw12-touchpad-reset = mkService // {
+    wantedBy = ["multi-user.target"];
+    after = ["systemd-udevd.service" "multi-user.target"];
+  };
 
-  systemd.services.fw12-touchpad-reset-after-resume =
-    {
-      description = "Rebind Framework 12 touchpad after waking from sleep";
-      wantedBy = ["suspend.target" "hibernate.target" "hybrid-sleep.target" "suspend-then-hibernate.target"];
-      after = ["systemd-suspend.service" "systemd-hibernate.service" "systemd-hybrid-sleep.service" "systemd-suspend-then-hibernate.service"];
-    }
-    // serviceConfig;
+  systemd.services.fw12-touchpad-reset-after-resume = mkService // {
+    wantedBy = ["suspend.target" "hibernate.target" "hybrid-sleep.target" "suspend-then-hibernate.target"];
+    after = ["systemd-suspend.service" "systemd-hibernate.service" "systemd-hybrid-sleep.service" "systemd-suspend-then-hibernate.service"];
+  };
 }
