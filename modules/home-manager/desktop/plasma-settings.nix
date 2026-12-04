@@ -534,6 +534,7 @@ in {
               ];
               hidden = [
                 "kded6"
+                "org.kde.merkuro.contact.applet"
               ];
             };
           }
