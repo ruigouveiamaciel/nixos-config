@@ -156,6 +156,18 @@ in {
           scrollSpeed = 1;
           vendorId = "046d";
         }
+        {
+          enable = true;
+          acceleration = 0;
+          accelerationProfile = "none";
+          leftHanded = false;
+          middleButtonEmulation = false;
+          name = "Razer Naga V3 Pro";
+          naturalScroll = false;
+          productId = "00e8";
+          scrollSpeed = 1;
+          vendorId = "1532";
+        }
       ];
     };
 
