@@ -113,8 +113,8 @@
 
         (deflayer func
           XX   XX   XX   XX   XX   XX   XX   XX   XX   XX    XX    XX   XX   XX
-          XX   XX   XX   XX   XX   XX   XX   XX   XX   XX    XX    XX   XX   XX
-          XX   XX   XX   XX   XX   XX   XX   XX   XX   XX    XX    XX   XX   XX
+          XX   AG-1 AG-2 AG-3 AG-4 AG-5 AG-6 AG-7 AG-8 AG-9  AG-0  XX   XX   XX
+          XX   XX   XX   AG-e XX   XX   XX   XX   XX   XX    XX    XX   XX   XX
           XX   XX   XX   XX   XX   XX   left down up   right prtsc XX   XX
           XX   XX   XX   XX   XX   XX   XX   XX   XX   XX    XX    XX   XX
           XX   XX   XX             XX             XX   XX    XX    XX   XX   XX
