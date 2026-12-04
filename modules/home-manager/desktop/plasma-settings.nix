@@ -174,7 +174,7 @@ in {
           accelerationProfile = "none";
           leftHanded = false;
           middleButtonEmulation = false;
-          name = "Razer Naga V3 Pro";
+          name = "Naga V3 Pro Mouse";
           naturalScroll = false;
           productId = "00e9";
           scrollSpeed = 1;
