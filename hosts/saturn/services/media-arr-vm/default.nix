@@ -6,10 +6,11 @@
 }: let
   vmName = "media-management-vm";
   journalId = lib.replaceStrings ["-"] [""] config.microvm.vms."${vmName}".config.config.microvm.machineId;
-  hostUid = config.users.users.microvm.uid;
-  hostGid = config.users.groups."${config.users.users.microvm.group}".gid;
   hostUser = config.users.users.microvm.name;
   hostGroup = config.users.users.microvm.group;
+  hostUid = config.users.users."${hostUser}".uid;
+  hostGid = config.users.groups."${hostGroup}".gid;
+  hostKeys = config.myConstants.users.smokewow.authorized-keys;
 in {
   microvm.vms."${vmName}" = {
     inherit pkgs;
@@ -17,7 +18,7 @@ in {
     config = ./vm-base.nix;
 
     specialArgs = {
-      inherit hostUid hostGid vmName;
+      inherit hostUid hostGid vmName hostKeys;
     };
   };
 

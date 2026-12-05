@@ -3,8 +3,8 @@
     inputs.microvm-nix.nixosModules.host
 
     ./media-arr-vm
+    ./media-vm
     ./forgejo.nix
-    ./jellyfin.nix
     ./navidrome.nix
     ./homepage.nix
     # ./home-assistant.nix

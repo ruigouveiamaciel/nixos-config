@@ -95,12 +95,8 @@ in {
     interfaces = [
       {
         type = "tap";
-        id = "vm-lidarr";
-        mac = "02:00:00:00:58:03";
-        macvtap = {
-          link = "enp90s0";
-          mode = "bridge";
-        };
+        id = "vm-media-arr";
+        mac = "02:00:00:00:58:11";
       }
     ];
   };
@@ -109,6 +105,10 @@ in {
     podman.enable = true;
     oci-containers.backend = "podman";
   };
+
+  # For debugging reasons only. Uncomment/comment when needed
+  # services.openssh.enable = true;
+  # users.users.root.openssh.authorizedKeys.keys = hostKeys;
 
   time.timeZone = "Etc/UTC";
 
@@ -120,7 +120,7 @@ in {
         "20-lan" = {
           matchConfig.Type = "ether";
           networkConfig = {
-            Address = ["10.0.50.93/24"];
+            Address = ["10.0.50.11/24"];
             Gateway = "10.0.50.1";
             DNS = ["10.0.50.1"];
             IPv6AcceptRA = false;
@@ -153,5 +153,5 @@ in {
     };
   };
 
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }

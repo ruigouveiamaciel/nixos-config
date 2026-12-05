@@ -14,6 +14,7 @@
     initrd.availableKernelModules = ["igc" "xhci_pci" "thunderbolt" "nvme" "usb_storage" "usbhid" "sd_mod"];
     initrd.kernelModules = ["dm-snapshot"];
     kernelModules = ["kvm-intel"];
+    kernelParams = ["intel_iommu=on" "iommu=pt"];
     extraModulePackages = [];
   };
 
@@ -25,7 +26,6 @@
     cpu.intel.updateMicrocode = config.hardware.enableRedistributableFirmware;
     enableRedistributableFirmware = true;
     bluetooth.enable = true;
-    amdgpu.opencl.enable = true;
   };
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
